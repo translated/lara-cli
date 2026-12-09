@@ -107,7 +107,7 @@ Use the `--paths` option to translate specific files, overriding the configurati
 lara-cli translate --paths "src/i18n/[locale]/common.json"
 ```
 
-**Important**: Paths must include the `[locale]` placeholder, just like in the configuration file.
+**Important**: Paths must include the `[locale]` placeholder, just like in the configuration file. They must also be relative to the project root and stay inside it: a path that starts with `/` or `./`, or contains a `..` segment, is rejected.
 
 **Benefits**:
 

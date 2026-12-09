@@ -13,7 +13,12 @@ import { ConfigType, ORPHAN_KEYS_MODES, OrphanKeysMode } from '#modules/config/c
 import { TranslationEngine } from '#modules/translation/translation.engine.js';
 import { TranslationService, TextBlock } from '#modules/translation/translation.service.js';
 import { runSafely } from '../common/command.js';
-import { searchLocalePathsByPattern, ensureDirectoryExists, getFileType } from '#utils/path.js';
+import {
+  searchLocalePathsByPattern,
+  ensureDirectoryExists,
+  getFileType,
+  isRelative,
+} from '#utils/path.js';
 import { detectFormatting } from '#utils/formatting.js';
 import picomatch from 'picomatch';
 import {
@@ -167,6 +172,15 @@ async function runTranslate(options: TranslateOptions): Promise<void> {
 
   if (options.target.includes(config.locales.source)) {
     throw new Error(Messages.errors.sourceLocaleInTarget);
+  }
+
+  // --paths replaces the config's include list without going through the config
+  // schema, so it needs the same check that keeps paths inside the project.
+  const unsafePath = options.paths.find((path) => !isRelative(path));
+  if (unsafePath !== undefined) {
+    throw new Error(
+      Messages.errors.invalidPathsOption(unsafePath, Messages.errors.pathNotRelative)
+    );
   }
 
   const spinner = Ora({ text: Messages.info.calculatingWork, color: 'yellow' }).start();

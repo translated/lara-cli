@@ -28,7 +28,7 @@ const LOCALE_FILENAME_PATTERN = new RegExp(
 const IncludeFilePath = z
   .string()
   .refine((path) => isRelative(path), {
-    message: 'Path must be relative (cannot start with /, ./, or ../)',
+    message: Messages.errors.pathNotRelative,
   })
   .refine(
     (path) => {
@@ -61,7 +61,7 @@ const IncludeFilePath = z
   );
 
 const ExcludeFilePath = z.string().refine((path) => isRelative(path), {
-  message: 'Path must be relative (cannot start with /, ./, or ../)',
+  message: Messages.errors.pathNotRelative,
 });
 
 const KeyPath = z
