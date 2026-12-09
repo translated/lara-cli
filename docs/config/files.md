@@ -39,13 +39,14 @@ files:
 - **Required**: Yes
 - **Description**: Specifies which files should be processed for translation
 - **Format**: Paths must contain the `[locale]` placeholder and can use glob patterns
+- **Location**: Paths are relative to the project root and must stay inside it: they cannot start with `/` or `./`, and cannot contain a `..` segment anywhere (for example `locales/[locale]/../../other.json` is rejected)
 
 ### exclude
 
 - **Type**: Array of strings (file patterns)
 - **Required**: No (defaults to empty array)
 - **Description**: Specifies patterns for files that should be excluded from translation
-- **Format**: Uses the same pattern syntax as `include`
+- **Format**: Uses the same pattern syntax as `include`, with the same rule that paths stay inside the project
 
 ### lockedKeys
 

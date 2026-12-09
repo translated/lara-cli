@@ -15,13 +15,21 @@ import { VueParser } from '../parsers/vue.parser.js';
 const availableLocales: Set<string> = new Set(AVAILABLE_LOCALES);
 
 /**
- * Checks if the path is relative
+ * Checks if the path is relative to the project root and cannot leave it.
  *
- * @param path - The path to check.
- * @returns True if the path is relative, false otherwise.
+ * A `..` segment is rejected anywhere in the path, not only at the start:
+ * `locales/[locale]/../../../file.json` would otherwise pass and be read and
+ * written outside the project.
+ *
+ * @param filePath - The path to check.
+ * @returns True if the path is relative and stays inside the project, false otherwise.
  */
-function isRelative(path: string): boolean {
-  return !path.startsWith('/') && !path.startsWith('./') && !path.startsWith('../');
+function isRelative(filePath: string): boolean {
+  return (
+    !path.isAbsolute(filePath) &&
+    !filePath.startsWith('./') &&
+    !filePath.split(/[\\/]/).includes('..')
+  );
 }
 
 /**

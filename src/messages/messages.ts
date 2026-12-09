@@ -53,6 +53,10 @@ export const Messages = {
     targetRequiredForDirect: '--target is required when using --file or --text',
     forceNotAllowedWithDirect: '--force cannot be used with --file or --text',
     pathsNotAllowedWithDirect: '--paths cannot be used with --file or --text',
+    pathNotRelative:
+      'Path must be relative to the project root (cannot start with / or ./, or contain ../)',
+    invalidPathsOption: (path: string, reason: string) =>
+      `Invalid --paths value "${path}": ${reason}`,
     orphanKeysNotAllowedWithDirect: '--orphan-keys cannot be used with --file or --text',
     outputOnlyWithFile: '--output can only be used with --file',
     sourceEqualsTarget: '--source and --target cannot be the same locale',

@@ -50,6 +50,25 @@ describe('path utils', () => {
       expect(isRelative('../file.txt')).toBe(false);
       expect(isRelative('../../path/to/file.txt')).toBe(false);
     });
+
+    it('should return false for paths with a .. segment after the start', () => {
+      expect(isRelative('locales/[locale]/../../../secrets.json')).toBe(false);
+      expect(isRelative('src/../file.txt')).toBe(false);
+      expect(isRelative('src/i18n/..')).toBe(false);
+      expect(isRelative('..')).toBe(false);
+    });
+
+    it('should return false for .. segments written with backslashes', () => {
+      expect(isRelative('locales\\[locale]\\..\\..\\secrets.json')).toBe(false);
+      expect(isRelative('locales/[locale]\\../secrets.json')).toBe(false);
+    });
+
+    it('should still accept names that merely contain dots', () => {
+      expect(isRelative('src/i18n/..hidden/[locale].json')).toBe(true);
+      expect(isRelative('src/v1..2/[locale].json')).toBe(true);
+      expect(isRelative('src/.config/[locale].json')).toBe(true);
+      expect(isRelative('[locale].lproj/Localizable.strings')).toBe(true);
+    });
   });
 
   describe('getFileExtension', () => {
